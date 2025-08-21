@@ -18,6 +18,7 @@ if ($resultado->num_rows !== 1) {
 }
 
 $cliente = $resultado->fetch_assoc();
+$error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nombre = $_POST['nombre'];
@@ -25,8 +26,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telefono = $_POST['telefono'];
     $descripcion = $_POST['descripcion'];
 
-    $stmt = $conn->prepare("UPDATE clientes SET nombre=?, correo=?, telefono=? WHERE id=?");
-    $stmt->bind_param("sssi", $nombre, $correo, $telefono, $descripcion, $id);
+    $stmt = $conn->prepare("UPDATE clientes SET nombre=?, correo=?, telefono=?, descripcion=? WHERE id=?");
+    $stmt->bind_param("ssssi", $nombre, $correo, $telefono, $descripcion, $id);
 
     if ($stmt->execute()) {
         header("Location: lista.php?editado=1");
